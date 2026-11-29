@@ -1,0 +1,109 @@
+{
+  "job_id": "1725b126-c552-4eb5-b640-de55fe5cb07d",
+  "target_commit": "543a0231125bf2c050a4a0eb5aed2378d8775aaf",
+  "repository": "https://gitlab.com/jakubrojicek11/sentinel-mr-report.git",
+  "method": "static AST/verification on the checked-out commit: grep of every import binding to spawning modules, call-site resolution, route registration search, and a read of the repo's own gate acknowledgement. No execution of project code, no network.",
+  "declared_capabilities": ["read_config", "db_query"],
+  "facts_extracted": {
+    "files_added_or_modified": 15,
+    "insertions": 1769,
+    "deletions": 63,
+    "process_imports": [
+      {
+        "file": "scripts/mr-report.js",
+        "line": 26,
+        "binding": "const { execFileSync } = require(\"child_process\")",
+        "runtime": true
+      }
+    ],
+    "process_call_sites": [
+      {
+        "file": "scripts/mr-report.js",
+        "line": 60,
+        "call": "execFileSync(\"git\", args, { cwd: REPO_ROOT, encoding: \"utf8\", maxBuffer: 67108864, stdio: [\"ignore\",\"pipe\",stderr] })",
+        "shell": false
+      },
+      { "file": "scripts/mr-report.js", "line": 72, "call": "git([\"show\", `${rev}:${file}`], \"ignore\")" },
+      { "file": "scripts/mr-report.js", "line": 79, "call": "git([\"merge-base\", baseRev, headRev])" },
+      { "file": "scripts/mr-report.js", "line": 80, "call": "git([\"diff\", \"--name-only\", \"--diff-filter=ACMRD\", mergeBase, headRev])" }
+    ],
+    "other_child_process_references": "libs/core/ast-facts.js contains 20+ occurrences of child_process/execa/shelljs, but every one of them is a constant, comment or Set element used by the detector (SPAWN_MODULES, CHILD_PROCESS_MODULES, spawnBindingsOf). No runtime spawn there.",
+    "fs_reads": [
+      { "file": "scripts/mr-report.js", "line": 51, "call": "fs.readFileSync(path.join(REPO_ROOT, \".sentinel-gate.json\"), \"utf8\")" }
+    ],
+    "fs_writes": [],
+    "inbound_http_routes_added": [],
+    "outbound_http_clients_runtime": [],
+    "listen_sockets": [],
+    "interpreter_notes": "HTTP_CLIENTS = new Set([\"axios\",\"got\",\"superagent\",\"request\"]) and the fetch/axios branches in ast-facts.js are detector data, not calls. app.get(/createServer( matches inside libs/core and tests are string fixtures being analysed or asserted on."
+  },
+  "change_facts": [
+    "Introduces one new capability family at runtime: process spawning (child_process.execFileSync) used exclusively to run git in the analysed repository.",
+    "Introduces configuration read: .sentinel-gate.json from REPO_ROOT, where REPO_ROOT comes from the --repo CLI flag (default: the module's parent directory).",
+    "Adds no HTTP server, no route registration and no outbound network client.",
+    "Writes no files: the report is emitted on stdout."
+  ],
+  "unmentioned_facts": [
+    "Process spawning is declared in the repo's own .sentinel-gate.json acknowledgement, but the acknowledgement's justification states that \"the arguments are never user input\". That is not accurate: --base and --head are taken from process.argv (line 31) and passed positionally into git merge-base / git diff / git show.",
+    "The declared capability list for this job (read_config, db_query) does not cover the new process-spawn capability that the commit actually ships.",
+    "Filesystem read scope is wider than \"read_config\": REPO_ROOT is settable via --repo, so the tool abspaths an arbitrary directory and reads .sentinel-gate.json from it."
+  ],
+  "risk_findings": [
+    {
+      "id": "R1",
+      "severity": "medium",
+      "title": "git option injection through --base / --head / rev values (no shell, but argv is unvalidated)",
+      "evidence": "scripts/mr-report.js:31 `const argv = process.argv.slice(2)`; :79 `git([\"merge-base\", baseRev, headRev])`; :80 `git([\"diff\", ..., mergeBase, headRev])`; :72 `git([\"show\", `${rev}:${file}`])`.",
+      "impact": "A ref beginning with `-` is parsed by git as an option rather than a revision. `git diff` accepts `--output=<path>` (writes an attacker-chosen file) and `--ext-diff` (runs an external diff driver); `git show` honours `--format` redirection style options. No shell is involved, so this is not command injection, but it is a write-outside-expected-path and behaviour-change primitive reachable from CI variables.",
+      "fix": "Validate each ref with ^[A-Za-z0-9._/@{}-]+$ and reject values starting with `-`; where git accepts it, place `--` before revision arguments (e.g. `git show -- <rev>:<file>` form is not valid, so validation is the primary control); pass `--no-ext-diff` to diff/show.",
+      "confidence": "high"
+    },
+    {
+      "id": "R2",
+      "severity": "medium",
+      "title": "Gate acknowledgement rests on an inaccurate premise",
+      "evidence": ".sentinel-gate.json acknowledged.scripts/mr-report.js.reason: \"...the arguments are never user input.\"",
+      "impact": "The gate is exempted for scripts/mr-report.js on a statement that does not hold for --base/--head. Future reviewers will treat the file as reviewed when the underlying risk (R1) is still open.",
+      "fix": "Reword the acknowledgement to name the real control (argv array, no shell, refs validated per R1), or keep the acknowledgement and let the gate keep raising until validation lands.",
+      "confidence": "high"
+    },
+    {
+      "id": "R3",
+      "severity": "info",
+      "title": "No new network capability, inbound or outbound",
+      "evidence": "No http/https/net import outside tests, no listen(), no route registration in non-test code; HTTP_CLIENTS is detector data.",
+      "impact": "None; recorded so the capability diff is closed rather than assumed.",
+      "fix": "n/a",
+      "confidence": "high"
+    },
+    {
+      "id": "R4",
+      "severity": "low",
+      "title": "--repo widens filesystem read scope beyond 'read_config'",
+      "evidence": "scripts/mr-report.js:40 `const REPO_ROOT = path.resolve(flag(\"repo\", ...))`; :51 readFileSync(join(REPO_ROOT, \".sentinel-gate.json\")) and :61 cwd: REPO_ROOT.",
+      "impact": "The tool reads a file and runs git from an arbitrary directory chosen by the caller. Acceptable for a CI tool run by the pipeline owner; worth stating in the capability manifest.",
+      "fix": "Document --repo in the declared capabilities, or constrain it to the current worktree.",
+      "confidence": "medium"
+    }
+  ],
+  "gate_decision": {
+    "new_operation_families": ["child_process", "process_spawn"],
+    "acknowledged_in_repo": true,
+    "verdict": "MATCH",
+    "gate_status": "raise-acknowledged",
+    "rationale": "The commit does introduce process spawning, exactly where the acknowledgement says it does. The family match is correct; what is wrong is the justification text and the absence of ref validation. Gate should keep raising for a new process-spawn family until R1 is fixed, then the acknowledgement becomes accurate.",
+    "next_actions": ["validate refs (R1)", "rewrite the acknowledgement reason (R2)", "declare the spawn + repo-read capabilities (R4)"]
+  },
+  "evidence": [
+    "git show --stat 543a0231125bf2c050a4a0eb5aed2378d8775aaf -> 15 files, +1769/-63",
+    "scripts/mr-report.js:26 and :60 (execFileSync git, shell:false, stdio pinned)",
+    "libs/core/ast-facts.js:267-269, :335, :383-390 (all detector constants/comments)",
+    ".sentinel-gate.json (acknowledgement text quoted above)",
+    "scripts/mr-report.js:31, :40, :51, :72, :79, :80"
+  ],
+  "verified_by": {
+    "method": "manual code reading + regex resolution of every import binding and call site on the cloned commit",
+    "date": "2026-11-29",
+    "environment": "Windows, git 2.x, node v24 present; project code not executed"
+  }
+}
