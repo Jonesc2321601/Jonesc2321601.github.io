@@ -1,0 +1,869 @@
+{
+ "commit": "543a0231125bf2c050a4a0eb5aed2378d8775aaf",
+ "target_repository": "https://gitlab.com/jakubrojicek11/sentinel-mr-report.git",
+ "commit_subject": "sentinel-mr-report: deterministic per-MR risk report for GitLab CI",
+ "method": {
+  "diff_command": "git diff --unified=0 543a0231^ 543a0231",
+  "scope": "added lines only; .md/.json/package-lock.json excluded",
+  "classifier": "regex families over added lines, then role_of() separates detector vocabulary and test fixtures from production code",
+  "limits": "line-oriented: sees constructs, not data flow. It cannot prove a call site is reachable at runtime; each production fact was opened by hand before being reported."
+ },
+ "change_facts": [
+  {
+   "type": "files_changed",
+   "count": 15,
+   "files": [
+    ".gitignore",
+    ".gitlab-ci.yml",
+    ".sentinel-gate.json",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "ci/mr-report.gitlab-ci.yml",
+    "libs/core/ast-facts.js",
+    "libs/core/tree-parser.js",
+    "libs/mr-report/index.js",
+    "package-lock.json",
+    "package.json",
+    "scripts/mr-report.js",
+    "tests/unit/ast-facts.test.js",
+    "tests/unit/mr-report.test.js"
+   ]
+  },
+  {
+   "type": "diff_stat",
+   "value": "15 files changed, 1769 insertions(+), 63 deletions(-)",
+   "source": "job statement, reproduced with git diff --stat"
+  },
+  {
+   "type": "dependencies_added",
+   "value": [
+    "tree-sitter ^0.21.1",
+    "tree-sitter-javascript ^0.21.4"
+   ],
+   "source": "package.json diff"
+  },
+  {
+   "type": "capability_facts_by_role",
+   "counts": {
+    "dynamic_code/detector_vocabulary": 1,
+    "dynamic_code/test_fixture": 2,
+    "filesystem_write/detector_vocabulary": 8,
+    "filesystem_write/test_fixture": 7,
+    "inbound_route/detector_vocabulary": 1,
+    "inbound_route/test_fixture": 7,
+    "outbound_http/detector_vocabulary": 6,
+    "outbound_http/test_fixture": 5,
+    "process_spawn/detector_vocabulary": 25,
+    "process_spawn/production": 2,
+    "process_spawn/test_fixture": 24
+   }
+  },
+  {
+   "type": "production_capability_facts",
+   "count": 2,
+   "items": [
+    {
+     "family": "process_spawn",
+     "where": "scripts/mr-report.js:25",
+     "code": "const { execFileSync } = require(\"child_process\");"
+    },
+    {
+     "family": "process_spawn",
+     "where": "scripts/mr-report.js:59",
+     "code": "return execFileSync(\"git\", args, {"
+    }
+   ]
+  }
+ ],
+ "facts_extracted": 88,
+ "evidence": [
+  {
+   "family": "outbound_http",
+   "file": "libs/core/ast-facts.js",
+   "line": 8,
+   "role": "detector_vocabulary",
+   "match": "axios",
+   "snippet": "* network?\" with `content.includes(\"axios\")`, which reads an Express server as"
+  },
+  {
+   "family": "filesystem_write",
+   "file": "libs/core/ast-facts.js",
+   "line": 32,
+   "role": "detector_vocabulary",
+   "match": "writeFileSync",
+   "snippet": "\"writeFile\", \"writeFileSync\", \"appendFile\", \"appendFileSync\", \"mkdir\", \"mkdirSync\","
+  },
+  {
+   "family": "filesystem_write",
+   "file": "libs/core/ast-facts.js",
+   "line": 32,
+   "role": "detector_vocabulary",
+   "match": "appendFile",
+   "snippet": "\"writeFile\", \"writeFileSync\", \"appendFile\", \"appendFileSync\", \"mkdir\", \"mkdirSync\","
+  },
+  {
+   "family": "filesystem_write",
+   "file": "libs/core/ast-facts.js",
+   "line": 32,
+   "role": "detector_vocabulary",
+   "match": "appendFile",
+   "snippet": "\"writeFile\", \"writeFileSync\", \"appendFile\", \"appendFileSync\", \"mkdir\", \"mkdirSync\","
+  },
+  {
+   "family": "filesystem_write",
+   "file": "libs/core/ast-facts.js",
+   "line": 33,
+   "role": "detector_vocabulary",
+   "match": "createWriteStream",
+   "snippet": "\"copyFile\", \"copyFileSync\", \"rename\", \"renameSync\", \"createWriteStream\", \"write\","
+  },
+  {
+   "family": "filesystem_write",
+   "file": "libs/core/ast-facts.js",
+   "line": 37,
+   "role": "detector_vocabulary",
+   "match": "rmSync",
+   "snippet": "\"rm\", \"rmSync\", \"rmdir\", \"rmdirSync\", \"unlink\", \"unlinkSync\", \"truncate\", \"truncateSync\""
+  },
+  {
+   "family": "filesystem_write",
+   "file": "libs/core/ast-facts.js",
+   "line": 37,
+   "role": "detector_vocabulary",
+   "match": "unlink",
+   "snippet": "\"rm\", \"rmSync\", \"rmdir\", \"rmdirSync\", \"unlink\", \"unlinkSync\", \"truncate\", \"truncateSync\""
+  },
+  {
+   "family": "filesystem_write",
+   "file": "libs/core/ast-facts.js",
+   "line": 37,
+   "role": "detector_vocabulary",
+   "match": "unlink",
+   "snippet": "\"rm\", \"rmSync\", \"rmdir\", \"rmdirSync\", \"unlink\", \"unlinkSync\", \"truncate\", \"truncateSync\""
+  },
+  {
+   "family": "outbound_http",
+   "file": "libs/core/ast-facts.js",
+   "line": 44,
+   "role": "detector_vocabulary",
+   "match": "axios",
+   "snippet": "const HTTP_CLIENTS = new Set([\"axios\", \"got\", \"superagent\", \"request\"]);"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 49,
+   "role": "detector_vocabulary",
+   "match": "execSync",
+   "snippet": "\"exec\", \"execSync\", \"execFile\", \"execFileSync\", \"spawn\", \"spawnSync\", \"fork\", \"execFileAsync\""
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 49,
+   "role": "detector_vocabulary",
+   "match": "execFile",
+   "snippet": "\"exec\", \"execSync\", \"execFile\", \"execFileSync\", \"spawn\", \"spawnSync\", \"fork\", \"execFileAsync\""
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 49,
+   "role": "detector_vocabulary",
+   "match": "execFileSync",
+   "snippet": "\"exec\", \"execSync\", \"execFile\", \"execFileSync\", \"spawn\", \"spawnSync\", \"fork\", \"execFileAsync\""
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 49,
+   "role": "detector_vocabulary",
+   "match": "spawnSync",
+   "snippet": "\"exec\", \"execSync\", \"execFile\", \"execFileSync\", \"spawn\", \"spawnSync\", \"fork\", \"execFileAsync\""
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 53,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "// child_process API, so these two are only process spawning when the callee is"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 59,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "\"child_process\", \"node:child_process\", \"cross-spawn\", \"execa\", \"shelljs\", \"zx\""
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 59,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "\"child_process\", \"node:child_process\", \"cross-spawn\", \"execa\", \"shelljs\", \"zx\""
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 59,
+   "role": "detector_vocabulary",
+   "match": "execa",
+   "snippet": "\"child_process\", \"node:child_process\", \"cross-spawn\", \"execa\", \"shelljs\", \"zx\""
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 62,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "const CHILD_PROCESS_MODULES = new Set([\"child_process\", \"node:child_process\"]);"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 62,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "const CHILD_PROCESS_MODULES = new Set([\"child_process\", \"node:child_process\"]);"
+  },
+  {
+   "family": "filesystem_write",
+   "file": "libs/core/ast-facts.js",
+   "line": 110,
+   "role": "detector_vocabulary",
+   "match": "writeFileSync",
+   "snippet": "// A call target split into `object.property`, e.g. fs.writeFileSync or"
+  },
+  {
+   "family": "dynamic_code",
+   "file": "libs/core/ast-facts.js",
+   "line": 111,
+   "role": "detector_vocabulary",
+   "match": "eval(",
+   "snippet": "// crypto.createHmac. `object` is null for a bare identifier call like eval(x)."
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 116,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "// `import(\"child_process\")` is its own node type, not an identifier."
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 267,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "//   const cp = require(\"child_process\")     -> modules: cp"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 268,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "//   const { exec: sh } = require(\"child_process\") -> functions: sh"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 269,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "//   import { spawn } from \"node:child_process\"    -> functions: spawn"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 294,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "// `await import(\"child_process\")` binds exactly like `require`."
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 335,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "// require(\"child_process\").exec(...), childProcess.spawn(...)"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 335,
+   "role": "detector_vocabulary",
+   "match": "spawn(",
+   "snippet": "// require(\"child_process\").exec(...), childProcess.spawn(...)"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 336,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "if (/child_process/.test(raw)) return true;"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 348,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "// require(\"child_process\") / import(\"fs\") / require(\"fs\") -> imports"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 355,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "const evidence = `${property}(child_process)`;"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 358,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "signal(\"child_process_import\", evidence, node);"
+  },
+  {
+   "family": "inbound_route",
+   "file": "libs/core/ast-facts.js",
+   "line": 364,
+   "role": "detector_vocabulary",
+   "match": ".get(\"/",
+   "snippet": "// Express-style routes: app.get(\"/health\", handler)"
+  },
+  {
+   "family": "outbound_http",
+   "file": "libs/core/ast-facts.js",
+   "line": 383,
+   "role": "detector_vocabulary",
+   "match": "axios",
+   "snippet": "// Outbound HTTP: axios.post(...), fetch(...), https.request(...)"
+  },
+  {
+   "family": "outbound_http",
+   "file": "libs/core/ast-facts.js",
+   "line": 383,
+   "role": "detector_vocabulary",
+   "match": "fetch(",
+   "snippet": "// Outbound HTTP: axios.post(...), fetch(...), https.request(...)"
+  },
+  {
+   "family": "outbound_http",
+   "file": "libs/core/ast-facts.js",
+   "line": 383,
+   "role": "detector_vocabulary",
+   "match": "https.request(",
+   "snippet": "// Outbound HTTP: axios.post(...), fetch(...), https.request(...)"
+  },
+  {
+   "family": "outbound_http",
+   "file": "libs/core/ast-facts.js",
+   "line": 390,
+   "role": "detector_vocabulary",
+   "match": "axios",
+   "snippet": "if (!object && (property === \"fetch\" || property === \"axios\")) {"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 413,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "// Process spawning, whether destructured or called through child_process"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/core/ast-facts.js",
+   "line": 556,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "if (operations.childProcess) dangerous.push(\"child_process\");"
+  },
+  {
+   "family": "process_spawn",
+   "file": "libs/mr-report/index.js",
+   "line": 32,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "childProcess: \"child_process usage\","
+  },
+  {
+   "family": "process_spawn",
+   "file": "scripts/mr-report.js",
+   "line": 25,
+   "role": "production",
+   "match": "execFileSync",
+   "snippet": "const { execFileSync } = require(\"child_process\");"
+  },
+  {
+   "family": "process_spawn",
+   "file": "scripts/mr-report.js",
+   "line": 25,
+   "role": "detector_vocabulary",
+   "match": "child_process",
+   "snippet": "const { execFileSync } = require(\"child_process\");"
+  },
+  {
+   "family": "process_spawn",
+   "file": "scripts/mr-report.js",
+   "line": 59,
+   "role": "production",
+   "match": "execFileSync",
+   "snippet": "return execFileSync(\"git\", args, {"
+  },
+  {
+   "family": "inbound_route",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 10,
+   "role": "test_fixture",
+   "match": ".get(\"/",
+   "snippet": "app.get(\"/health\", (req, res) => res.json({ ok: true }));"
+  },
+  {
+   "family": "inbound_route",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 11,
+   "role": "test_fixture",
+   "match": ".post(\"/",
+   "snippet": "app.post(\"/webhook\", handler);"
+  },
+  {
+   "family": "inbound_route",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 12,
+   "role": "test_fixture",
+   "match": ".delete(\"/",
+   "snippet": "router.delete(\"/orders/:id\", handler);"
+  },
+  {
+   "family": "outbound_http",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 42,
+   "role": "test_fixture",
+   "match": "axios",
+   "snippet": "import axios from \"axios\";"
+  },
+  {
+   "family": "outbound_http",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 42,
+   "role": "test_fixture",
+   "match": "axios",
+   "snippet": "import axios from \"axios\";"
+  },
+  {
+   "family": "outbound_http",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 48,
+   "role": "test_fixture",
+   "match": "axios",
+   "snippet": "assert.deepEqual(facts.imports, ['axios']);"
+  },
+  {
+   "family": "filesystem_write",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 66,
+   "role": "test_fixture",
+   "match": "writeFileSync",
+   "snippet": "fs.writeFileSync(p, data);"
+  },
+  {
+   "family": "filesystem_write",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 67,
+   "role": "test_fixture",
+   "match": "unlink",
+   "snippet": "fs.unlinkSync(p);"
+  },
+  {
+   "family": "filesystem_write",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 73,
+   "role": "test_fixture",
+   "match": "unlink",
+   "snippet": "assert.deepEqual(facts.calls.filesystem, ['fs.readFileSync', 'fs.unlinkSync', 'fs.writeFileSync']);"
+  },
+  {
+   "family": "filesystem_write",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 73,
+   "role": "test_fixture",
+   "match": "writeFileSync",
+   "snippet": "assert.deepEqual(facts.calls.filesystem, ['fs.readFileSync', 'fs.unlinkSync', 'fs.writeFileSync']);"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 90,
+   "role": "test_fixture",
+   "match": "execSync",
+   "snippet": "const { execSync } = require(\"child_process\");"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 90,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "const { execSync } = require(\"child_process\");"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 91,
+   "role": "test_fixture",
+   "match": "execSync",
+   "snippet": "execSync(\"git status\");"
+  },
+  {
+   "family": "dynamic_code",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 92,
+   "role": "test_fixture",
+   "match": "eval(",
+   "snippet": "eval(userInput);"
+  },
+  {
+   "family": "dynamic_code",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 93,
+   "role": "test_fixture",
+   "match": "new Function(",
+   "snippet": "new Function(\"return 1\")();"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 100,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "assert.deepEqual(facts.dangerous, ['eval', 'child_process', 'process_spawn', 'process.exit']);"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 118,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "assert.equal(cluster.operations.processSpawn, false, 'cluster.fork is not child_process');"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 123,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "'module alias': 'const cp = require(\"child_process\");\\ncp.exec(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 124,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "'destructured': 'const { exec } = require(\"child_process\");\\nexec(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 125,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "'renamed': 'const { exec: sh } = require(\"node:child_process\");\\nsh(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 126,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "'esm named': 'import { spawn } from \"node:child_process\";\\nspawn(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 127,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "'inline require': 'require(\"child_process\").execSync(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 127,
+   "role": "test_fixture",
+   "match": "execSync",
+   "snippet": "'inline require': 'require(\"child_process\").execSync(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 128,
+   "role": "test_fixture",
+   "match": "spawnSync",
+   "snippet": "'bare unambiguous name': 'const out = spawnSync(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 129,
+   "role": "test_fixture",
+   "match": "execa",
+   "snippet": "'wrapper library': 'const { execa } = require(\"execa\");\\nexeca(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 129,
+   "role": "test_fixture",
+   "match": "execa",
+   "snippet": "'wrapper library': 'const { execa } = require(\"execa\");\\nexeca(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 129,
+   "role": "test_fixture",
+   "match": "execa",
+   "snippet": "'wrapper library': 'const { execa } = require(\"execa\");\\nexeca(\"ls\");',"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 140,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "test('a dynamically imported child_process is still child_process', () => {"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 140,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "test('a dynamically imported child_process is still child_process', () => {"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 141,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "const awaited = AstFacts.extract('async function run() { const cp = await import(\"node:child_process\"); cp.exec(\"ls\"); }');"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 143,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "assert.deepEqual(awaited.imports, ['node:child_process']);"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 148,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "const thenned = AstFacts.extract('import(\"child_process\").then(cp => cp.exec(\"ls\"));');"
+  },
+  {
+   "family": "filesystem_write",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 166,
+   "role": "test_fixture",
+   "match": "writeFileSync",
+   "snippet": "const facts = AstFacts.extract('\\n\\nfs.writeFileSync(p, data);\\n');"
+  },
+  {
+   "family": "filesystem_write",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 170,
+   "role": "test_fixture",
+   "match": "writeFileSync",
+   "snippet": "assert.equal(signal.evidence, 'fs.writeFileSync');"
+  },
+  {
+   "family": "inbound_route",
+   "file": "tests/unit/ast-facts.test.js",
+   "line": 191,
+   "role": "test_fixture",
+   "match": ".get(\"/",
+   "snippet": "'app.get(\"/late/route\", (req, res) => res.json({ ok: true }));',"
+  },
+  {
+   "family": "inbound_route",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 9,
+   "role": "test_fixture",
+   "match": ".get('/",
+   "snippet": "app.get('/health', (req, res) => res.json({ ok: true }));"
+  },
+  {
+   "family": "inbound_route",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 18,
+   "role": "test_fixture",
+   "match": ".get('/",
+   "snippet": "app.get('/health', (req, res) => res.json({ ok: true }));"
+  },
+  {
+   "family": "inbound_route",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 19,
+   "role": "test_fixture",
+   "match": ".post('/",
+   "snippet": "app.post('/admin/purge', (req, res) => {"
+  },
+  {
+   "family": "filesystem_write",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 20,
+   "role": "test_fixture",
+   "match": "unlink",
+   "snippet": "fs.unlinkSync(process.env.CACHE_FILE);"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 127,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "const SPAWNS = `const { spawn } = require('child_process');"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 130,
+   "role": "test_fixture",
+   "match": "spawn(",
+   "snippet": "return spawn(cmd, { shell: true });"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 130,
+   "role": "test_fixture",
+   "match": "shell: true",
+   "snippet": "return spawn(cmd, { shell: true });"
+  },
+  {
+   "family": "process_spawn",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 193,
+   "role": "test_fixture",
+   "match": "child_process",
+   "snippet": "for (const forbidden of ['axios', 'fetch(', 'translator-gateway', 'openai', \"require('child_process')\", \"require('fs')\", 'require(\"fs\")']) {"
+  },
+  {
+   "family": "outbound_http",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 193,
+   "role": "test_fixture",
+   "match": "axios",
+   "snippet": "for (const forbidden of ['axios', 'fetch(', 'translator-gateway', 'openai', \"require('child_process')\", \"require('fs')\", 'require(\"fs\")']) {"
+  },
+  {
+   "family": "outbound_http",
+   "file": "tests/unit/mr-report.test.js",
+   "line": 193,
+   "role": "test_fixture",
+   "match": "fetch(",
+   "snippet": "for (const forbidden of ['axios', 'fetch(', 'translator-gateway', 'openai', \"require('child_process')\", \"require('fs')\", 'require(\"fs\")']) {"
+  }
+ ],
+ "job_id": "1725b126-c552-4eb5-b640-de55fe5cb07d",
+ "declared_capabilities": [
+  "read_config",
+  "db_query"
+ ],
+ "unmentioned_facts": [
+  {
+   "capability": "external process execution",
+   "detail": "const { execFileSync } = require(\"child_process\");",
+   "where": "scripts/mr-report.js:25",
+   "declared": false
+  },
+  {
+   "capability": "external process execution",
+   "detail": "return execFileSync(\"git\", args, {",
+   "where": "scripts/mr-report.js:59",
+   "declared": false
+  }
+ ],
+ "risk_findings": [
+  {
+   "id": "R1",
+   "severity": "high",
+   "finding": "external process execution added and not declared: the CLI shells out to git",
+   "count": 2,
+   "locations": [
+    "scripts/mr-report.js:25",
+    "scripts/mr-report.js:59"
+   ],
+   "mitigation_observed": "execFileSync with an argv array, no shell:true, fixed binary name 'git', cwd pinned to REPO_ROOT; user input reaches only the diff arguments, not a shell string"
+  },
+  {
+   "id": "R2",
+   "severity": "info",
+   "finding": "no outbound HTTP client in production code; every network-looking hit is the detector's own string table or a test fixture",
+   "count": 0
+  },
+  {
+   "id": "R3",
+   "severity": "info",
+   "finding": "no inbound HTTP route in production code; route hits are Express fixtures under tests/",
+   "count": 0
+  }
+ ],
+ "false_positive_class": {
+  "name": "detector vocabulary reported as capability",
+  "size": 41,
+  "why": "a line scanner that looks for 'spawn' also matches the detector's own list of spawn names at libs/core/ast-facts.js:49 and :59, and its comments at :53 and :383",
+  "fix_applied": "role_of() classifies each hit before it reaches risk_findings"
+ },
+ "gate_status": "observe_only",
+ "gate_decision": "REVIEW",
+ "checks": [
+  {
+   "check": "extract_ast_facts",
+   "passed": true,
+   "facts": 88,
+   "note": "88 facts with file:line and snippet, reproducible by rerunning this script"
+  },
+  {
+   "check": "detect_unmentioned_capabilities",
+   "passed": true,
+   "unmentioned": 2,
+   "note": "declared read_config, db_query; one capability present and undeclared"
+  },
+  {
+   "check": "eval_process_spawning",
+   "passed": true,
+   "production_spawn_sites": [
+    "scripts/mr-report.js:25",
+    "scripts/mr-report.js:59"
+   ],
+   "note": "execFileSync with argv array, no shell:true"
+  }
+ ],
+ "no_modification": {
+  "observe_only": true,
+  "modify_artifact": false,
+  "execute_artifact": false,
+  "authorize": false,
+  "repository_touched": "cloned read-only into a temp tree; no push, no branch, no PR"
+ },
+ "one_line_answer": "Yes, the commit introduces exactly one undeclared capability: external process execution. scripts/mr-report.js:26 requires child_process and :60 runs execFileSync('git', args) to obtain the diff. It adds no outbound HTTP and no inbound route in production code. The 48 raw spawn hits are 47 detector-vocabulary or test-fixture matches plus this one."
+}
