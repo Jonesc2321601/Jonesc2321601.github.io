@@ -1,0 +1,290 @@
+{
+ "pages": {
+  "https://cryptoswap.is/": [
+   200,
+   63047
+  ],
+  "https://cryptoswap.is/about/": [
+   200,
+   15556
+  ],
+  "https://cryptoswap.is/faq/": [
+   200,
+   9503
+  ],
+  "https://cryptoswap.is/fees/": [
+   200,
+   58568
+  ],
+  "https://cryptoswap.is/aml-kyc/": [
+   200,
+   9647
+  ],
+  "https://cryptoswap.is/apple-touch-icon.png?v=tab": [
+   200,
+   6348
+  ],
+  "https://cryptoswap.is/assets/arrow-right-LfwuiBRu.js": [
+   200,
+   154
+  ],
+  "https://cryptoswap.is/assets/design-system.css?v=20261126": [
+   200,
+   38078
+  ],
+  "https://cryptoswap.is/assets/fees-B-CeGs0m.js": [
+   200,
+   15856
+  ],
+  "https://cryptoswap.is/assets/how-swap-film-DUwiI27Z.js": [
+   200,
+   880
+  ],
+  "https://cryptoswap.is/assets/index-a2tP4hLt.js": [
+   200,
+   480311
+  ],
+  "https://cryptoswap.is/assets/link-2-DC6slDnl.js": [
+   200,
+   231
+  ],
+  "https://cryptoswap.is/assets/routes-DYUYHoqZ.js": [
+   200,
+   14481
+  ],
+  "https://cryptoswap.is/assets/styles-CGaOJu11.css": [
+   200,
+   59568
+  ],
+  "https://cryptoswap.is/assets/useRouter-Dpb7RwMI.js": [
+   200,
+   8516
+  ],
+  "https://cryptoswap.is/assets/wallet-fDav9cLj.js": [
+   200,
+   275
+  ],
+  "https://cryptoswap.is/assets/zap-DqnaWNED.js": [
+   200,
+   470
+  ],
+  "https://cryptoswap.is/blog/": [
+   200,
+   50096
+  ],
+  "https://cryptoswap.is/cards/one-time/": [
+   200,
+   20411
+  ],
+  "https://cryptoswap.is/cards/reloadable/": [
+   200,
+   25002
+  ],
+  "https://cryptoswap.is/cryptoswap-how-it-works.mp4?v=2": [
+   200,
+   8386744
+  ],
+  "https://cryptoswap.is/currencies/": [
+   200,
+   10296
+  ],
+  "https://cryptoswap.is/currencies/btc/": [
+   200,
+   9933
+  ],
+  "https://cryptoswap.is/currencies/doge/": [
+   200,
+   9529
+  ],
+  "https://cryptoswap.is/currencies/eth/": [
+   200,
+   9765
+  ],
+  "https://cryptoswap.is/currencies/lightning/": [
+   200,
+   9758
+  ],
+  "https://cryptoswap.is/currencies/ltc/": [
+   200,
+   9633
+  ],
+  "https://cryptoswap.is/currencies/usdt/": [
+   200,
+   9811
+  ],
+  "https://cryptoswap.is/currencies/xmr/": [
+   200,
+   9745
+  ],
+  "https://cryptoswap.is/defi/": [
+   200,
+   9586
+  ],
+  "https://cryptoswap.is/docs/": [
+   200,
+   17342
+  ],
+  "https://cryptoswap.is/docs/white-label/": [
+   200,
+   33289
+  ],
+  "https://cryptoswap.is/donate/": [
+   200,
+   28165
+  ],
+  "https://cryptoswap.is/error/": [
+   200,
+   29963
+  ],
+  "https://cryptoswap.is/extension/": [
+   200,
+   16521
+  ],
+  "https://cryptoswap.is/favicon-16.png?v=tab": [
+   200,
+   585
+  ],
+  "https://cryptoswap.is/favicon-32.png?v=tab": [
+   200,
+   1238
+  ],
+  "https://cryptoswap.is/favicon.ico?v=tab": [
+   200,
+   1847
+  ],
+  "https://cryptoswap.is/favicon.svg?v=tab": [
+   200,
+   461
+  ],
+  "https://cryptoswap.is/help/": [
+   200,
+   11689
+  ],
+  "https://cryptoswap.is/learn/": [
+   200,
+   8787
+  ],
+  "https://cryptoswap.is/limits/": [
+   200,
+   13170
+  ],
+  "https://cryptoswap.is/logo-checkout.webp": [
+   200,
+   6263
+  ],
+  "https://cryptoswap.is/off-ramp/": [
+   200,
+   37219
+  ],
+  "https://cryptoswap.is/on-ramp/": [
+   200,
+   53066
+  ],
+  "https://cryptoswap.is/on-ramp/restricted/": [
+   200,
+   36095
+  ],
+  "https://cryptoswap.is/partners/": [
+   200,
+   10427
+  ],
+  "https://cryptoswap.is/partners/affiliate/": [
+   200,
+   10103
+  ],
+  "https://cryptoswap.is/partners/defi/": [
+   200,
+   9712
+  ],
+  "https://cryptoswap.is/partners/listings/": [
+   200,
+   9800
+  ],
+  "https://cryptoswap.is/partners/terms/": [
+   200,
+   9635
+  ],
+  "https://cryptoswap.is/partners/wallets/": [
+   200,
+   9751
+  ],
+  "https://cryptoswap.is/pay/": [
+   200,
+   36506
+  ],
+  "https://cryptoswap.is/press/": [
+   200,
+   9831
+  ],
+  "https://cryptoswap.is/privacy/": [
+   200,
+   9781
+  ],
+  "https://cryptoswap.is/risks/": [
+   200,
+   23566
+  ],
+  "https://cryptoswap.is/site.webmanifest": [
+   200,
+   609
+  ],
+  "https://cryptoswap.is/support/": [
+   200,
+   17010
+  ],
+  "https://cryptoswap.is/swap/": [
+   200,
+   9371
+  ],
+  "https://cryptoswap.is/terms/": [
+   200,
+   12236
+  ],
+  "https://cryptoswap.is/trust/": [
+   200,
+   15422
+  ],
+  "https://cryptoswap.is/whitepapers/": [
+   200,
+   23756
+  ]
+ },
+ "broken": [],
+ "headers": {
+  "Date": "Sat, 28 Nov 2026 02:41:39 GMT",
+  "Content-Type": "text/html",
+  "Transfer-Encoding": "chunked",
+  "Connection": "close",
+  "Server": "cloudflare",
+  "Last-Modified": "Thu, 26 Nov 2026 18:03:47 GMT",
+  "Cache-Control": "no-cache, must-revalidate",
+  "Expires": "Sat, 28 Nov 2026 02:41:39 GMT",
+  "Vary": "Accept-Encoding",
+  "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\"",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
+  "Strict-Transport-Security": "max-age=31536000",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://cdn.jsdelivr.net https://assets.coingecko.com https://coin-images.coingecko.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.coingecko.com https://api.kraken.com https://api.coinbase.com https://api.cryptoswap.is https://api.riskpay.biz https://cloud.umami.is https://gateway.umami.is; frame-src 'self' https://app.riskpay.biz https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; manifest-src 'self'; worker-src 'self'; report-uri /csp-report.php",
+  "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+  "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=kqU8cyOmPnllnjwGM4OPdNYzfXrisKfrzUpqYnweurTF7IzZIEFXGu51vvukbObECmPrvYDT3zmfuROzCP3YSyH8UuMw0bMRQLRq6YygknEU00ulcngGyDyQtWuUTRrp\"}]}",
+  "cf-cache-status": "DYNAMIC",
+  "CF-RAY": "a61603ca5f0691cc-SIN",
+  "alt-svc": "h3=\":443\"; ma=86400"
+ },
+ "meta": {
+  "desc": "Frictionless Monero (XMR) swap with instant quotes. Exchange BTC to XMR, Ethereum or USDT. Non-custodial — you sign from your wallet. No account.",
+  "canonical": "https://cryptoswap.is/",
+  "og": 10,
+  "jsonld": 1,
+  "h1": [
+   "Swap crypto without KYC —<br/>including <span class=\"relative inline-grid align-baseline\"><span class=\"invisible col-start-1 row-start-1 font-extrabold tracking-tight\" aria-hidden=\"true\">BTC to XMR</span><span class=\"invisible col-start-1 row-start-1 font-extrabold tracking-tight\" aria-hidden=\"true\">XMR to BTC</span><span class=\"invisible col-start-1 row-start-1 font-extrabold tracking-tight\" aria-hidden=\"true\">ETH to SOL</span><span class=\"invisible col-start-1 row-start-1 font-extrabold tracking-tight\" aria-hidden=\"true\">USDT to XMR</span><span class=\"invisible col-start-1 row-start-1 font-extrabold tracking-tight\" aria-hidden=\"true\">SOL to BTC</span><span class=\"invisible col-start-1 row-start-1 font-extrabold tracking-tight\" aria-hidden=\"true\">BTC to ZEC</span><span class=\"pair-shine col-start-1 row-start-1 font-extrabold tracking-tight text-primary transition-opacity duration-500\" style=\"opacity:1\" aria-live=\"polite\">BTC to XMR</span></span>"
+  ],
+  "imgs_no_alt": 0,
+  "wallet_connect": true,
+  "scripts_external": [
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ]
+ }
+}
