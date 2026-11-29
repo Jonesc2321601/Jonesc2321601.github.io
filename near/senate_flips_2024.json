@@ -1,0 +1,99 @@
+{
+ "job_id": "21311272-1725-48af-89f2-24e960c2660a",
+ "question": "Senate races won by Republicans in the most recent cycle where control shifted, with incumbent status and margin of victory",
+ "assumption": "The most recent general election in which party control of the Senate changed is 2024: Republicans gained a majority. 'Flipped' means the seat changed party from the one that held it going into the election. West Virginia is included as a Republican gain but is marked incumbent_status=open, because the Democratic incumbent retired rather than being defeated.",
+ "cycle": 2024,
+ "control": {
+  "before": "Democratic (51-49, including two independents caucusing with Democrats)",
+  "after": "Republican (53-47)",
+  "net_change": "Republican +3 (gained 4, lost 1)"
+ },
+ "flipped_seats": [
+  {
+   "state": "West Virginia",
+   "seat_class": "Class 1",
+   "incumbent_status": "open",
+   "incumbent_note": "Joe Manchin (D) did not seek re-election",
+   "winner": "Jim Justice",
+   "winner_party": "Republican",
+   "winner_votes": 514079,
+   "winner_pct": 68.75,
+   "runner_up": "Glenn Elliott",
+   "runner_up_party": "Democratic",
+   "runner_up_votes": 207548,
+   "runner_up_pct": 27.76,
+   "margin_votes": 306531,
+   "margin_pct": 40.99,
+   "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_West_Virginia (results box citing the West Virginia Secretary of State official results)"
+  },
+  {
+   "state": "Ohio",
+   "seat_class": "Class 1",
+   "incumbent_status": "incumbent_defeated",
+   "incumbent_note": "Sherrod Brown (D)",
+   "winner": "Bernie Moreno",
+   "winner_party": "Republican",
+   "winner_votes": 2857383,
+   "winner_pct": 50.09,
+   "runner_up": "Sherrod Brown",
+   "runner_up_party": "Democratic",
+   "runner_up_votes": 2650949,
+   "runner_up_pct": 46.47,
+   "margin_votes": 206434,
+   "margin_pct": 3.62,
+   "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Ohio (results box citing the Ohio Secretary of State 2024 official results)"
+  },
+  {
+   "state": "Montana",
+   "seat_class": "Class 1",
+   "incumbent_status": "incumbent_defeated",
+   "incumbent_note": "Jon Tester (D)",
+   "winner": "Tim Sheehy",
+   "winner_party": "Republican",
+   "winner_votes": 319682,
+   "winner_pct": 52.64,
+   "runner_up": "Jon Tester",
+   "runner_up_party": "Democratic",
+   "runner_up_votes": 276305,
+   "runner_up_pct": 45.5,
+   "margin_votes": 43377,
+   "margin_pct": 7.14,
+   "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Montana (results box citing the Montana Secretary of State official canvas)"
+  },
+  {
+   "state": "Pennsylvania",
+   "seat_class": "Class 1",
+   "incumbent_status": "incumbent_defeated",
+   "incumbent_note": "Bob Casey Jr. (D); result confirmed after a statewide recount",
+   "winner": "Dave McCormick",
+   "winner_party": "Republican",
+   "winner_votes": 3399295,
+   "winner_pct": 48.78,
+   "runner_up": "Bob Casey Jr.",
+   "runner_up_party": "Democratic",
+   "runner_up_votes": 3384180,
+   "runner_up_pct": 48.56,
+   "margin_votes": 15115,
+   "margin_pct": 0.22,
+   "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Pennsylvania (results box citing the Pennsylvania Department of State; recount margin)"
+  }
+ ],
+ "counter_flip": {
+  "state": "Arizona",
+  "note": "Democrats gained this seat, which was held by Kyrsten Sinema, an independent who caucused with the Democrats; Ruben Gallego (D) won. It is not a Republican win and is listed only so the net change reconciles.",
+  "winner": "Ruben Gallego",
+  "winner_party": "Democratic"
+ },
+ "summary_counts": {
+  "republican_gains": 4,
+  "of_which_incumbent_defeated": 3,
+  "of_which_open_seat": 1,
+  "democratic_gains": 1
+ },
+ "method": {
+  "extraction": "each state article's election-results box parsed for candidate, party, votes and percentage; margin = winner percentage minus runner-up percentage",
+  "verification": "the four margins sum consistently with the reported 53-47 majority and the listed counter-flip",
+  "limitations": "percentages are as published in the cited results boxes; third-party and write-in votes are excluded from the margin arithmetic shown here, which is why winner pct + runner-up pct does not reach 100",
+  "retrieved": "2026-11-28"
+ }
+}
