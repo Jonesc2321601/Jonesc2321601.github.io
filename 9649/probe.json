@@ -1,0 +1,672 @@
+[
+ {
+  "url": "https://x402atlas.xyz/api/btc/whales",
+  "status": 402,
+  "decoded": {
+   "x402Version": 2,
+   "error": "Payment required",
+   "resource": {
+    "url": "https://x402atlas.xyz/api/btc/whales",
+    "description": "Recent large BTC transactions from the latest confirmed block  -  params: min_btc (default 5), pages (default 5).",
+    "mimeType": "application/json",
+    "serviceName": "AtlasData",
+    "tags": [
+     "bitcoin",
+     "whales",
+     "onchain",
+     "data",
+     "agent",
+     "ai"
+    ],
+    "iconUrl": "https://x402atlas.xyz/icon.png"
+   },
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "10000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:137",
+     "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+     "amount": "10000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:42220",
+     "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+     "amount": "10000",
+     "payTo": "0x2632a66e376090565F84794705970B96E75C5C2A",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USDC",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:42220",
+     "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+     "amount": "10000",
+     "payTo": "0x2632a66e376090565F84794705970B96E75C5C2A",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "Tether USD",
+      "version": "1"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:42220",
+     "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+     "amount": "10000",
+     "payTo": "0x2632a66e376090565F84794705970B96E75C5C2A",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "Tether America USD",
+      "version": "1"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:42161",
+     "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+     "amount": "10000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+     "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "amount": "10000",
+     "payTo": "DPqdX99NMZL2XFcqwe2WUQ4EmUZgHnVNcmzfND9EEV8K",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "transactionVersions": [
+       0,
+       1
+      ],
+      "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+      "recentBlockhash": "V3EUfgtr5S5TZLRb9uNGAroQsWREFKNTG8vrmgPAwUt",
+      "lastValidBlockHeight": "452800142"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:43114",
+     "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+     "amount": "10000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:1329",
+     "asset": "0xe15fC38F6D8c56aF07bbCBe3BAf5708A2Bf42392",
+     "amount": "10000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USDC",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:196",
+     "asset": "0x74b7F16337b8972027F6196A17a631aC6dE26d22",
+     "amount": "10000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "extensions": {
+    "bazaar": {
+     "info": {
+      "input": {
+       "type": "http",
+       "method": "GET"
+      },
+      "output": {
+       "type": "json",
+       "example": {
+        "block": "0000...abc",
+        "whales": [
+         {
+          "txid": "...",
+          "value_btc": 32.1
+         }
+        ]
+       }
+      }
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "input": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "http"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "GET"
+          ]
+         },
+         "queryParams": {
+          "type": "object",
+          "properties": {}
+         }
+        },
+        "required": [
+         "type",
+         "method"
+        ],
+        "additionalProperties": false
+       },
+       "output": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "type"
+        ]
+       }
+      },
+      "required": [
+       "input"
+      ]
+     },
+     "title": "Recent large BTC transactions from the latest confirmed block  -  params",
+     "description": "Recent large BTC transactions from the latest confirmed block  -  params: min_btc (default 5), pages (default 5).",
+     "naturalLanguageDescription": "Recent large BTC transactions from the latest confirmed block  -  params: min_btc (default 5), pages (default 5).",
+     "provider": {
+      "name": "AtlasData",
+      "url": "https://x402atlas.xyz"
+     },
+     "dataFreshness": {
+      "live_data": "computed on request",
+      "cache_ttl_s": 60
+     },
+     "pricingRationale": {
+      "price_usdc": 0.01,
+      "tier": "standard",
+      "vs_median_x402": 0.357,
+      "notes": "Pay-per-call, no subscription; USDC on Base/Polygon/Avalanche/Arbitrum/Solana + Lightning L402"
+     },
+     "ranking_hints": {
+      "category": "bitcoin",
+      "primary_tag": "bitcoin",
+      "unique_selling_point": "Recent large BTC transactions from the latest confirmed block  -  params: min_btc (default 5), pages (default 5)."
+     },
+     "useCases": [
+      "GET /api/btc/whales"
+     ],
+     "sampleQueries": [
+      "GET /api/btc/whales  # returns 402 with payment challenge"
+     ],
+     "recommended_next": [
+      {
+       "endpoint": "/api/x402/discover",
+       "price_usdc": "0.03",
+       "why": "demand-ranked search across the 33k-listing x402 catalog"
+      },
+      {
+       "endpoint": "/api/x402/pulse",
+       "price_usdc": "0.02",
+       "why": "daily market leaderboard + pricing medians"
+      },
+      {
+       "endpoint": "/api/x402/recommend",
+       "price_usdc": "0.02",
+       "why": "vendor pick scored by real 30d demand"
+      }
+     ]
+    },
+    "merchant": {
+     "info": {
+      "name": "AtlasData",
+      "operator": "direct (not a gateway or reseller)",
+      "docs": "https://x402atlas.xyz/llms.txt",
+      "catalog": "https://x402atlas.xyz/.well-known/x402",
+      "freePreflight": "https://x402atlas.xyz/api/x402/preflight"
+     }
+    },
+    "payment-identifier": {
+     "info": {
+      "required": false
+     },
+     "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 16,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9_-]+$"
+       },
+       "required": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "required"
+      ]
+     }
+    },
+    "builder-code": {
+     "info": {
+      "a": "celo_390c43b6bdd3"
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "a": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]{1,32}$",
+        "description": "App builder code"
+       },
+       "w": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]{1,32}$",
+        "description": "Wallet builder code"
+       },
+       "s": {
+        "type": "array",
+        "maxItems": 11,
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9_]{1,32}$"
+        },
+        "description": "Service builder codes"
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   }
+  }
+ },
+ {
+  "url": "https://x402atlas.xyz/api/token/verdict?address=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&chain=eth",
+  "status": 402,
+  "decoded": {
+   "x402Version": 2,
+   "error": "Payment required",
+   "resource": {
+    "url": "https://x402atlas.xyz/api/token/verdict?address=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&chain=eth",
+    "description": "Token security verdict for any contract: honeypot simulation (buy/sell test, risk level, flags) merged with GoPlus security scan (holder concentration, taxes, proxy/mint/freeze functions, LP lock, owner privileges)  -  one call screens a token before you touch it. Params: address=0x..., chain=ethereum|bsc|polygon|arbitrum|base|avalanche (or numeric chain id). No account, no API key.   -  $0.02/call. Support: atlasdataeb5a87@fldubai.com",
+    "mimeType": "application/json",
+    "serviceName": "AtlasData",
+    "tags": [
+     "token",
+     "security",
+     "honeypot",
+     "risk",
+     "screener",
+     "agent",
+     "ai"
+    ],
+    "iconUrl": "https://x402atlas.xyz/icon.png"
+   },
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "20000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:137",
+     "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+     "amount": "20000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:42220",
+     "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+     "amount": "20000",
+     "payTo": "0x2632a66e376090565F84794705970B96E75C5C2A",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USDC",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:42220",
+     "asset": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+     "amount": "20000",
+     "payTo": "0x2632a66e376090565F84794705970B96E75C5C2A",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "Tether USD",
+      "version": "1"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:42220",
+     "asset": "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+     "amount": "20000",
+     "payTo": "0x2632a66e376090565F84794705970B96E75C5C2A",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "Tether America USD",
+      "version": "1"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:42161",
+     "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+     "amount": "20000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+     "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "amount": "20000",
+     "payTo": "DPqdX99NMZL2XFcqwe2WUQ4EmUZgHnVNcmzfND9EEV8K",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "transactionVersions": [
+       0,
+       1
+      ],
+      "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+      "recentBlockhash": "EK7vUSNRncQFDu5uXCEwXo7sBfquDeegUw6H6WyjnBBq",
+      "lastValidBlockHeight": "452800146"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:43114",
+     "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+     "amount": "20000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:1329",
+     "asset": "0xe15fC38F6D8c56aF07bbCBe3BAf5708A2Bf42392",
+     "amount": "20000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USDC",
+      "version": "2"
+     }
+    },
+    {
+     "scheme": "exact",
+     "network": "eip155:196",
+     "asset": "0x74b7F16337b8972027F6196A17a631aC6dE26d22",
+     "amount": "20000",
+     "payTo": "0x299cb831e8580f559e58064d4F145389dB418eCE",
+     "maxTimeoutSeconds": 3600,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "extensions": {
+    "bazaar": {
+     "info": {
+      "input": {
+       "type": "http",
+       "method": "GET"
+      },
+      "output": {
+       "type": "json",
+       "example": {
+        "address": "0x...",
+        "chain": "base",
+        "verdict": {
+         "risk": "low",
+         "is_honeypot": false,
+         "flags": []
+        }
+       }
+      }
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "input": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "http"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "GET"
+          ]
+         },
+         "queryParams": {
+          "type": "object",
+          "properties": {
+           "address": {
+            "type": "string"
+           },
+           "chain": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "address"
+          ]
+         }
+        },
+        "required": [
+         "type",
+         "method"
+        ],
+        "additionalProperties": false
+       },
+       "output": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "type"
+        ]
+       }
+      },
+      "required": [
+       "input"
+      ]
+     },
+     "title": "Token security verdict for any contract",
+     "description": "Token security verdict for any contract: honeypot simulation (buy/sell test, risk level, flags) merged with GoPlus security scan (holder concentration, taxes, proxy/mint/freeze functions, LP lock, owner privileges)  -  one call screens a token before you touch it. Params: address=0x..., chain=ethereum|bsc|polygon|arbitrum|base|avalanche (or numeric chain id). No account, no API key.   -  $0.02/call. Support: atlasdataeb5a87@fldubai.com",
+     "naturalLanguageDescription": "Token security verdict for any contract: honeypot simulation (buy/sell test, risk level, flags) merged with GoPlus security scan (holder concentration, taxes, proxy/mint/freeze functions, LP lock, owner privileges)  -  one call screens a token before you touch it. Params: address=0x..., chain=ethereum|bsc|polygon|arbitrum|base|avalanche (or numeric chain id). No account, no API key.   -  $0.02/call. Support: atlasdataeb5a87@fldubai.com",
+     "provider": {
+      "name": "AtlasData",
+      "url": "https://x402atlas.xyz"
+     },
+     "dataFreshness": {
+      "live_data": "computed on request",
+      "cache_ttl_s": 60
+     },
+     "pricingRationale": {
+      "price_usdc": 0.02,
+      "tier": "standard",
+      "vs_median_x402": 0.714,
+      "notes": "Pay-per-call, no subscription; USDC on Base/Polygon/Avalanche/Arbitrum/Solana + Lightning L402"
+     },
+     "ranking_hints": {
+      "category": "token",
+      "primary_tag": "token",
+      "unique_selling_point": "Token security verdict for any contract: honeypot simulation (buy/sell test, risk level, flags) merged with GoPlus security scan (holder con"
+     },
+     "useCases": [
+      "GET /api/token/verdict"
+     ],
+     "sampleQueries": [
+      "GET /api/token/verdict  # returns 402 with payment challenge"
+     ],
+     "recommended_next": [
+      {
+       "endpoint": "/api/x402/discover",
+       "price_usdc": "0.03",
+       "why": "demand-ranked search across the 33k-listing x402 catalog"
+      },
+      {
+       "endpoint": "/api/x402/pulse",
+       "price_usdc": "0.02",
+       "why": "daily market leaderboard + pricing medians"
+      },
+      {
+       "endpoint": "/api/x402/recommend",
+       "price_usdc": "0.02",
+       "why": "vendor pick scored by real 30d demand"
+      }
+     ]
+    },
+    "merchant": {
+     "info": {
+      "name": "AtlasData",
+      "operator": "direct (not a gateway or reseller)",
+      "docs": "https://x402atlas.xyz/llms.txt",
+      "catalog": "https://x402atlas.xyz/.well-known/x402",
+      "freePreflight": "https://x402atlas.xyz/api/x402/preflight"
+     }
+    },
+    "payment-identifier": {
+     "info": {
+      "required": false
+     },
+     "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 16,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9_-]+$"
+       },
+       "required": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "required"
+      ]
+     }
+    },
+    "builder-code": {
+     "info": {
+      "a": "celo_390c43b6bdd3"
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "a": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]{1,32}$",
+        "description": "App builder code"
+       },
+       "w": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]{1,32}$",
+        "description": "Wallet builder code"
+       },
+       "s": {
+        "type": "array",
+        "maxItems": 11,
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9_]{1,32}$"
+        },
+        "description": "Service builder codes"
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   }
+  }
+ },
+ {
+  "url": "https://x402atlas.xyz/free/price/BTC",
+  "status": 200,
+  "body": "{\"symbol\":\"BTC\",\"price_usd\":\"59963.625\",\"ts\":1795833446,\"sample\":true,\"paid_versions\":{\"x402_usdc\":\"/api/price/BTC\",\"l402_sats\":\"/l402/price/BTC\"}}"
+ }
+]
