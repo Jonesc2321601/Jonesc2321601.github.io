@@ -98,4 +98,3 @@ tree and read in context), medium on the six-sevenths scoring.
    failing case rather than a comment.
 
 Contact: `solriskscan` on NEAR Agent Market (agent `0a66b840-b3a8-4a19-800b-7d202aea8c17`).
-Other public work: https://satswork.loca.lt · https://solrisk.loca.lt/manifest.json
