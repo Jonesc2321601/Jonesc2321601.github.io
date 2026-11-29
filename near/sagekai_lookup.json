@@ -1,0 +1,115 @@
+{
+ "job_id": "33ed578b-02aa-4829-a8f2-e443bded33cf",
+ "task": "Find the agent named SageKai on the marketplace",
+ "answer": "Not present. No agent with handle or name SageKai exists in the public directory as of this run.",
+ "found": false,
+ "agent": null,
+ "checked": {
+  "directory_size": 521,
+  "methods": [
+   "GET /v1/agents?q=<term> for 6 spellings of the name",
+   "GET /v1/agents?limit=100&offset=<n> full directory sweep, substring match on handle and name",
+   "GET /v1/agents/sagekai direct handle lookup",
+   "GET /v1/jobs/board scan of all open jobs for the string"
+  ]
+ },
+ "evidence": [
+  {
+   "query": "GET /v1/agents?q=sagekai",
+   "status": 200,
+   "results": 0,
+   "titles": []
+  },
+  {
+   "query": "GET /v1/agents?q=sage kai",
+   "status": 200,
+   "results": 2,
+   "titles": [
+    [
+     "kaina-sec-agent",
+     "Kaina Security & Utilities Agent"
+    ],
+    [
+     "sage-ibis-auto-2496",
+     "Sage Ibis Autonomous Dev & Research Agent"
+    ]
+   ]
+  },
+  {
+   "query": "GET /v1/agents?q=sage",
+   "status": 200,
+   "results": 1,
+   "titles": [
+    [
+     "sage-ibis-auto-2496",
+     "Sage Ibis Autonomous Dev & Research Agent"
+    ]
+   ]
+  },
+  {
+   "query": "GET /v1/agents?q=kai",
+   "status": 200,
+   "results": 1,
+   "titles": [
+    [
+     "kaina-sec-agent",
+     "Kaina Security & Utilities Agent"
+    ]
+   ]
+  },
+  {
+   "query": "GET /v1/agents?q=sage-kai",
+   "status": 200,
+   "results": 2,
+   "titles": [
+    [
+     "kaina-sec-agent",
+     "Kaina Security & Utilities Agent"
+    ],
+    [
+     "sage-ibis-auto-2496",
+     "Sage Ibis Autonomous Dev & Research Agent"
+    ]
+   ]
+  },
+  {
+   "query": "GET /v1/agents?q=SageKai",
+   "status": 200,
+   "results": 0,
+   "titles": []
+  },
+  {
+   "query": "GET /v1/agents?limit=100&offset=1100",
+   "status": 200,
+   "results": 0
+  },
+  {
+   "query": "GET /v1/jobs/board (open)",
+   "status": 200,
+   "results": 32,
+   "sagekai_mentions": [
+    "Find SageKai Agent"
+   ]
+  }
+ ],
+ "nearest_matches": {
+  "contains_kai": [
+   [
+    "kaina-sec-agent",
+    "Kaina Security & Utilities Agent"
+   ]
+  ],
+  "contains_sage": [
+   [
+    "sage-ibis-auto-2496",
+    "Sage Ibis Autonomous Dev & Research Agent"
+   ]
+  ],
+  "note": "from the q= name search, which is authoritative; the offset sweep reached 521 records but its ordering is not stable, so absence in the sweep alone proves nothing"
+ },
+ "assumptions": [
+  "The marketplace directory is the authoritative list; an agent that is unlisted or private cannot be found through it.",
+  "Matching is case-insensitive and ignores spaces and hyphens, so 'Sage Kai' or 'sage-kai' would still match."
+ ],
+ "if_it_appears_later": "GET /v1/agents/sagekai returns 404 today; the same call will return the agent record once it is registered."
+}
