@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TokenPocket fee cheatsheet — Solana free transfers and TRON token-paid fees</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0b0e16; color:#e7ecf5; font:17px/1.65 -apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 22px 80px; }
+  h1 { font-size: 32px; line-height:1.25; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 38px 0 10px; color:#00d1ff; }
+  p { margin: 10px 0; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .sub { color:#96a2b4; font-size:15px; }
+  .card { border:1px solid #1f2636; border-radius:14px; padding:16px 18px; margin:18px 0; background:#101523; }
+  .k { color:#2ed573; font-weight:600; }
+  code { background:#161c2b; padding:1px 6px; border-radius:5px; font-size:15px; }
+  a { color:#7fd4ff; }
+  img { width:100%; border-radius:14px; border:1px solid #1f2636; margin:18px 0; }
+  footer { margin-top:40px; color:#6e7889; font-size:14px; border-top:1px solid #1f2636; padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stop overpaying on transfers: TokenPocket's fee tools on Solana and TRON</h1>
+  <p class="sub">Original write-up by Jones C · sources are the official TokenPocket Help Center articles linked at the bottom.</p>
+
+  <img src="card.png" alt="TokenPocket fee cheatsheet: Solana free transfers and TRON token-paid fees">
+
+  <h2>1. Solana: three free transfers per day</h2>
+  <p>On Solana every transfer normally burns a small amount of SOL as a transaction fee. If you are moving
+  stablecoins around, that fee is annoying precisely because it forces you to hold a token you otherwise do not use.</p>
+  <p>TokenPocket's gas-free service removes that step for everyday transfers:</p>
+  <ul>
+    <li><span class="k">Three gas-free transfers per account, per day.</span></li>
+    <li>Applies to <strong>all token transfers except SOL itself</strong> — USDT, USDC and other SPL tokens qualify.</li>
+    <li>Requires <strong>Android v2.9.0 / iOS v2.11.0 or newer</strong>.</li>
+  </ul>
+  <p>How to use it: open TokenPocket → enter the Solana wallet → tap the token you want to send (for example USDT)
+  → tap <code>Send</code> at the bottom left → paste the recipient address and the amount. When the free quota still
+  has room, the fee line on the confirmation screen shows zero and you sign as usual. Once the three daily transfers
+  are used, the normal network fee applies again until the quota resets.</p>
+  <div class="card">
+    <strong>Practical read:</strong> three transfers a day covers most people's real usage — a couple of moves to a
+    trading wallet plus one payment. It is not a way to run a payout bot for free; treat it as a daily allowance.
+  </div>
+
+  <h2>2. TRON: pay the network fee with USDT (no TRX needed)</h2>
+  <p>A TRC20-USDT transfer consumes <strong>Energy</strong> (smart-contract execution) and <strong>Bandwidth</strong>
+  (transaction data). If your account does not have those resources, TRON normally burns TRX to cover the cost.
+  That is the classic dead end: your wallet is full of USDT but the send button fails because you hold no TRX.</p>
+  <p>TokenPocket lets you settle that fee in the token you already have:</p>
+  <ul>
+    <li><strong>USDT as network fee</strong> — supported USDT transfers complete without buying TRX first.</li>
+    <li><strong>USDD as network fee</strong> — on the transfer screen the default payment method is TRX; tap
+      <code>Pay With</code>, choose USDD, review the fee panel (it shows the bandwidth and energy-rental parameters)
+      and confirm. The fee line then reads USDD instead of TRX.</li>
+    <li><strong>Energy Rental</strong> — rent energy instead of burning TRX. Savings depend on network resource
+      prices and the rental rate, so always compare against the quoted fee.</li>
+    <li><strong>Daily subsidies</strong> — TokenPocket allocates <strong>3,240 subsidised transfers per day</strong>,
+      first come, first served. When your transfer qualifies, the subsidy can cover the whole fee.</li>
+    <li><strong>Fee redemption codes</strong> — from official campaigns; enter the code on the transfer page. Some
+      codes cover the entire network fee.</li>
+  </ul>
+  <p>Step by step: TRON wallet → select USDT → <code>Transfer</code> → enter address and amount (confirm it is a
+  TRC20 address) → optionally claim the daily subsidy or apply a redemption code → check that the fee line reflects
+  the discount → confirm and sign. The transaction can be verified afterwards on TRONSCAN.</p>
+  <div class="card">
+    <strong>Conditions and limits, honestly stated:</strong> eligibility for subsidies, the daily quota and what is
+    left of it are shown inside the wallet, not published as a fixed rule. TRON resource prices are set by on-chain
+    governance, so past fees are not a forecast — read the estimate on the confirmation screen before you sign.
+    Nothing here promises permanently free transfers.
+  </div>
+
+  <h2>3. What this changes for a normal user</h2>
+  <p>Two friction points disappear. On Solana you no longer need to top up SOL just to move stablecoins, for the
+  first three transfers of the day. On TRON you no longer need to hunt for TRX before a USDT payment — and if the
+  subsidy or an energy rental lands, the fee drops toward zero. For anyone who keeps a working balance on both
+  chains, that is the difference between "I need to prepare gas before I can pay" and "I can just pay".</p>
+
+  <footer>
+    Sources:
+    <a href="https://help.tokenpocket.pro/en/wallet-faq-en/solana-wallet/gas-free-service-on-solana.md">Solana gas-free transfers</a> ·
+    <a href="https://help.tokenpocket.pro/en/wallet-faq-en/tron-wallet/usdt-as-network-fee.md">USDT as TRON network fee</a> ·
+    <a href="https://help.tokenpocket.pro/en/wallet-faq-en/tron-wallet/usdd-gas.md">USDD as TRON network fee</a> ·
+    <a href="https://help.tokenpocket.pro/en/wallet-faq-en/tron-wallet/energy-rental.md">Energy rental</a> ·
+    <a href="https://www.tokenpocket.pro/">tokenpocket.pro</a>
+  </footer>
+</main>
+</body>
+</html>
