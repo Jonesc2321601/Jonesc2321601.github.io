@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to tell if a Solana token is a rug in 90 seconds</title><meta name="description" content="Mint authority, LP lock state, holder concentration, bundle traces and deployer history: the five read-only checks that filter most Solana rugs."><style>
+:root{--ink:#111;--mut:#5b6470;--line:#e6e9ed;--acc:#0b6b3a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:56px 22px 96px}
+h1{font-size:34px;line-height:1.18;margin:0 0 10px;letter-spacing:-0.4px}
+h2{font-size:22px;margin:34px 0 8px}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:22px}
+li{margin:0 0 8px}
+a{color:var(--acc)}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.kicker{color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 18px}
+.cta{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:32px 0 0;background:#fafbfc}
+code{background:#f2f4f7;padding:2px 6px;border-radius:6px;font-size:14px}
+</style></head><body><div class="wrap">
+<h1>How to tell if a Solana token is a rug in 90 seconds</h1>
+<p class="kicker">Solana &middot; due diligence in five checks</p>
+<p>Most rug pulls are visible before anyone buys. Not because the team is careless, but because the things that let a token be rugged are all public on chain: who can mint more supply, whether the liquidity can be pulled, and who is holding the bag.</p>
+<p>Here is the exact checklist I run, in order. Every step is a read-only call — you never sign anything to check a token.</p>
+<h2>1. Who can still mint?</h2>
+<p>Look at the mint account&#x27;s authorities.</p>
+<ul>
+<li><strong>Mint authority still set</strong> → the deployer can print unlimited supply at any moment. This is the single most common rug mechanism on pump.fun graduations and small-cap launches.</li>
+<li><strong>Freeze authority still set</strong> → the deployer can freeze your token account, so you cannot sell. A freeze authority plus a live mint authority is the worst combination on this list.</li>
+</ul>
+<p>Both should be revoked. &quot;We will revoke later&quot; means the risk window is still open.</p>
+<h2>2. Can the liquidity be pulled?</h2>
+<p>For a token trading on a Raydium, Orca or Meteora pool, the important question is not &quot;how much liquidity is there&quot; but &quot;who controls it&quot;.</p>
+<ul>
+<li>LP tokens held by a wallet that is not a lock contract → the pool can be drained in one transaction.</li>
+<li>LP burned or locked in a known locker → the pool cannot be pulled, though the price can still be manipulated.</li>
+<li>A pool with liquidity under a few thousand dollars is not &quot;cheap&quot;, it is un-exitable: your own sell will move the price 30% or more.</li>
+</ul>
+<h2>3. How concentrated are the holders?</h2>
+<p>Sort token accounts by balance and drop the pool accounts.</p>
+<ul>
+<li>If the top 10 non-pool wallets hold more than ~30%, a coordinated exit is one Discord message away.</li>
+<li>Fresh wallets funded from the same source, buying in the same block, are a bundle. Bundles are not automatically malicious, but a bundle that holds most of the supply is the deployer holding the supply.</li>
+<li>Check whether the deployer wallet has done this before. A wallet with eleven launches and eleven dead charts is a repeat offender, and that history is public.</li>
+</ul>
+<h2>4. What does the trade tape look like?</h2>
+<p>Volume can be manufactured. Two signals cut through it:</p>
+<ul>
+<li><strong>Unique buyers vs. trades.</strong> Ten thousand trades from forty wallets is wash trading, not demand.</li>
+<li><strong>Sell-side tax.</strong> If sells route through a program that takes an extra cut, &quot;volume&quot; is partly the deployer paying itself.</li>
+</ul>
+<h2>5. Does the story match the code?</h2>
+<p>A token page that promises a treasury, buybacks, or revenue share is describing code that either exists or does not. If the buyback wallet is an ordinary keypair, the &quot;buyback&quot; is a promise. If it is a program with a published instruction set, it is a mechanism.</p>
+<hr>
+<h2>The 90-second version</h2>
+<p>If you only check three things: <strong>mint authority revoked, liquidity locked, top-10 holders under 30%</strong>. Those three filter out most of what kills retail positions on Solana, and none of them require trusting anybody&#x27;s audit or Discord.</p>
+<p>I automated this checklist because doing it by hand for every token gets old fast. It produces a one-page report per token — authorities, LP state, holder concentration, bundle traces, deployer history — as PDF plus the raw JSON so you can re-check the numbers yourself.</p>
+<p><strong>5 USDC per token, delivered within 24 hours, paid in USDC on Solana or in sats over Lightning, no account and no KYC:</strong> <a href="https://jonesc2321601.github.io/shop/">reports and audits</a></p>
+<p>If you would rather run the checks yourself, the five steps above are the whole method. The tool only saves you the clicking.</p>
+<div class="cta"><p><strong>Want the numbers without the clicking?</strong> A one-page report per token - authorities, LP state, holder concentration, bundle traces, deployer history - as PDF plus raw JSON. 5 USDC on Solana or 5,000 sats over Lightning, delivered in 24 hours, no account, no KYC.</p><p><a href="../shop/">See the price list and pay</a> &middot; <a href="https://x.com/jameswymz">@jameswymz</a></p></div></div></body></html>
