@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentMeter — pay-per-call APIs for AI agents, settled on-chain</title>
+<style>
+  :root{
+    --ink:#0b1220; --ink-2:#151f33; --line:#22304a; --text:#e6edf7; --muted:#8fa3bf;
+    --accent:#3fd0a4; --accent-2:#7aa2ff; --warn:#ffb454; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 700px at 15% -10%,#16233a 0%,var(--ink) 55%,#070c14 100%);
+       color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent-2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:56px 24px 96px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:46px;line-height:1.1;margin:14px 0 12px;letter-spacing:-.02em}
+  h2{font-size:22px;margin:48px 0 12px;letter-spacing:-.01em}
+  p{color:#c9d6e8;margin:0 0 14px}
+  .lede{font-size:19px;color:#dbe6f5;max-width:46em}
+  .card{background:linear-gradient(180deg,rgba(28,41,64,.75),rgba(15,23,38,.75));border:1px solid var(--line);
+        border-radius:14px;padding:22px 22px 18px;margin:18px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .k{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .v{font-size:17px;margin-top:4px}
+  code,pre{font-family:var(--mono)}
+  pre{background:#060b13;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.55}
+  .ok{color:var(--accent)} .dim{color:var(--muted)} .num{color:var(--warn)}
+  ol{padding-left:22px;color:#c9d6e8} li{margin:6px 0}
+  .pill{display:inline-block;font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;
+        border:1px solid var(--line);color:var(--muted);margin-right:6px}
+  footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">AgentMeter · Aevum testnet · chain 44005</div>
+  <h1>Agents pay for data one call at a time.<br>No invoices, no subscriptions.</h1>
+  <p class="lede">An agent opens a prepaid tab in <strong>tUSD8</strong>. Every request it makes is charged on-chain
+  by the provider, with a request id that makes a replay impossible. When the tab runs dry the API answers
+  <code>402</code>; when the agent is done, the unspent escrow comes back.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><div class="k">contract</div><div class="v"><code>Meter.sol</code> · tabs, per-request charge, refunds</div></div>
+      <div><div class="k">metered product</div><div class="v">CoinMarketCap market data, one charge per quote</div></div>
+      <div><div class="k">tests</div><div class="v">18 forge tests · 2 of them fork the live testnet</div></div>
+    </div>
+  </div>
+
+  <h2>Why tabs instead of x402-style per-request signatures</h2>
+  <p>A per-call signature means the agent signs and broadcasts once per request: N calls, N transactions, N gas
+  payments, and a latency floor set by block time. A tab moves that cost to the edges — one approval and one
+  open, then the provider settles each request. The agent never touches gas again, and a wallet holding zero
+  native token can start paying through a single offline EIP-3009 signature.</p>
+
+  <svg viewBox="0 0 900 210" role="img" aria-label="Flow: agent asks, gets 402, opens tab, provider settles each call, agent closes tab">
+    <defs>
+      <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 z" fill="#7aa2ff"/>
+      </marker>
+    </defs>
+    <g font-family="ui-monospace,monospace" font-size="12.5" fill="#c9d6e8">
+      <rect x="14" y="70" width="150" height="66" rx="10" fill="#101a2c" stroke="#22304a"/>
+      <text x="34" y="98">agent</text><text x="34" y="118" fill="#8fa3bf">no gas needed</text>
+
+      <rect x="248" y="70" width="170" height="66" rx="10" fill="#101a2c" stroke="#22304a"/>
+      <text x="266" y="98">402 API</text><text x="266" y="118" fill="#8fa3bf">price per call</text>
+
+      <rect x="500" y="70" width="170" height="66" rx="10" fill="#101a2c" stroke="#22304a"/>
+      <text x="518" y="98">Meter.sol</text><text x="518" y="118" fill="#8fa3bf">cap · charged · expiry</text>
+
+      <rect x="748" y="70" width="138" height="66" rx="10" fill="#101a2c" stroke="#22304a"/>
+      <text x="766" y="98">provider</text><text x="766" y="118" fill="#8fa3bf">gets tUSD8</text>
+
+      <line x1="164" y1="88" x2="244" y2="88" stroke="#7aa2ff" marker-end="url(#a)"/>
+      <text x="170" y="80" fill="#8fa3bf">request</text>
+      <line x1="244" y1="120" x2="168" y2="120" stroke="#3fd0a4" marker-end="url(#a)"/>
+      <text x="176" y="136" fill="#3fd0a4">x-tab</text>
+      <line x1="418" y1="103" x2="496" y2="103" stroke="#7aa2ff" marker-end="url(#a)"/>
+      <text x="424" y="95" fill="#8fa3bf">charge()</text>
+      <line x1="670" y1="103" x2="744" y2="103" stroke="#3fd0a4" marker-end="url(#a)"/>
+      <text x="676" y="95" fill="#3fd0a4">paid</text>
+      <text x="14" y="182" fill="#8fa3bf">openTab(cap, pricePerCall, validUntil) escrows funds · closeTab returns the remainder · requestId makes a replay revert</text>
+    </g>
+  </svg>
+
+  <h2>A real run: three quotes, three on-chain settlements</h2>
+  <pre><span class="dim">agent</span> 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+<span class="num">1)</span> unpaid quote -&gt; <span class="warn">402</span> payment_required
+<span class="num">2)</span> tUSD8 balance 1000 · opening tab with cap 0.075
+   tab 0x7f47b113d2fc43ac… opened in 0x08047f81f8…
+<span class="num">3)</span> BTC -&gt; <span class="ok">200</span> $60,913.11 · 24h 2.90% · charged tx 0xc898e6983f… · remaining 0.05
+<span class="num">3)</span> ETH -&gt; <span class="ok">200</span> $1,702.03 · 24h 3.31% · charged tx 0x56d07d27b2… · remaining 0.025
+<span class="num">3)</span> SOL -&gt; <span class="ok">200</span> $73.38 · 24h 3.06% · charged tx 0xe13da65622… · remaining 0
+<span class="num">4)</span> tab closed · spent 0.075 tUSD8 · refunded 0 tUSD8</pre>
+  <p class="dim">The agent issued three HTTP requests and zero transactions after opening the tab. Each quote was
+  fetched from CoinMarketCap's public data API at request time; the charge for that single call is the only thing
+  the chain sees.</p>
+
+  <h2>What ships</h2>
+  <div class="grid">
+    <div class="card"><div class="k">contract</div><div class="v"><code>Meter.sol</code><br><span class="dim">tabs · charge / chargeBatch · closeTab · EIP-3009 gasless open</span></div></div>
+    <div class="card"><div class="k">service</div><div class="v"><code>meter402.mjs</code><br><span class="dim">402 gate, tab checks, CMC metered route, settlement</span></div></div>
+    <div class="card"><div class="k">clients</div><div class="v"><code>agent.mjs</code> · <code>agent-market.mjs</code> · <code>agent-gasless.mjs</code></div></div>
+    <div class="card"><div class="k">repro</div><div class="v"><code>scripts/demo-local.ps1</code><br><span class="dim">one command, offline, no faucet</span></div></div>
+  </div>
+
+  <h2>Honest limits</h2>
+  <ol>
+    <li>The live-testnet deployment needs a faucet claim, and the QDay faucet sits behind Cloudflare Turnstile,
+        which cannot be solved from a scripted browser. Everything shown here runs on a local chain with the same
+        chain id, the same tUSD8 address and bytecode, and fork tests that call the real token.</li>
+    <li>The provider is trusted to charge honestly. The contract bounds it (cap, price, expiry, no replays), and
+        the payer can close at any time, but it cannot prove the response was delivered.</li>
+    <li>Charge settlement is one transaction per request. Batching exists (<code>chargeBatch</code>) but the
+        service settles greedily for simplicity.</li>
+  </ol>
+
+  <p style="margin-top:34px">
+    <span class="pill">repo</span><a href="https://github.com/Jonesc2321601/aevum-agentmeter">Jonesc2321601/aevum-agentmeter</a><br>
+    <span class="pill">video</span><a href="https://jonesc2321601.github.io/media/agentmeter-demo.mp4">agentmeter-demo.mp4</a><br>
+    <span class="pill">build</span><a href="https://dorahacks.io/build/52802">dorahacks.io/build/52802</a>
+  </p>
+
+  <footer>AgentMeter — built for the QDay / Aevum Builder Challenge. Numbers on this page come from a real local
+  run; no estimate is printed as if it were a result.</footer>
+</div>
+</body>
+</html>
